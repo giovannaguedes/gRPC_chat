@@ -1,0 +1,63 @@
+Instruções no arquivo: README.md
+
+# Chat Cliente-Servidor com gRPC (Python)
+## Pré-requisitos
+	Preparar as máquinas para rodar os software:
+	Python 3.8+
+	- pip
+	Visual Studio Code
+	Version: 1.102.3 (user setup)
+	Obs: para abrir o console no VSCode, crl + ‘
+## Instalação de Dependências
+	pip install grpcio
+	pip install grpcio-tools   
+## Gerar os arquivos gRPC a partir do “.proto”
+	Comando:
+	python -m grpc_tools.protoc -I. --python_out=. --grpc_python_out=. chat.proto
+## Rodar o servidor na máquina 1
+	O comando para carregar o Servidor é:
+	python server.py
+	Se desejar rodar em uma máquina diferente, alterar ‘localhost’ para o “IP” da máquina 1.
+	Explicar o que é “localhost”, IP e porta.  
+	Para saber o IP da máquina 1, usar comando “ipconfig”
+	Para saber o MAC da máquina, ipconfig /all
+	Rodar o cliente na máquina 1
+
+	Apertar no botão “+” para criar novo console de cliente. 
+
+	O comando para carregar o Cliente-1 é
+	python client.py
+## Rodar o cliente na máquina 2
+	Apertar no botão “+” para criar novos consoles de clientes: Cliente-2, Cliente-3... e depois usar o comando:
+	python cliente.py
+---------------------------------------
+Testar em outra máquina (se quiser)
+
+No server.py está:
+
+with grpc.insecure_channel('localhost:50051') as channel:
+
+
+Troque localhost pelo IP da máquina do servidor (veja com ifconfig no macOS).
+
+Exemplo:
+
+with grpc.insecure_channel('192.168.1.25:50051') as channel:
+------------------------------------------
+Para a apresentação, explique:
+
+Cliente/Servidor → Cliente envia requisições, servidor responde.
+
+gRPC → framework de comunicação rápido.
+
+PROTO → contrato da comunicação.
+
+STUB → código gerado (chat_pb2_grpc.py) que liga cliente ↔ servidor.
+
+Localhost/IP/Porta →
+
+localhost = sua própria máquina.
+
+IP = identificador na rede.
+
+porta = canal lógico usado para se conectar (50051).
